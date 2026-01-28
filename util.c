@@ -1,5 +1,3 @@
-#include <8051.h>
-
 void short_delay(void) {
   for(int i=0;i<50;i++);
 }
