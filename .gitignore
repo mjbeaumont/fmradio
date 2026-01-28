@@ -1,0 +1,15 @@
+# SDCC compiler output
+*.asm
+*.lst
+*.sym
+*.rel
+*.map
+*.mem
+*.ihx
+*.lk
+*.noi
+*.omf
+*.rst
+
+# macOS
+.DS_Store
