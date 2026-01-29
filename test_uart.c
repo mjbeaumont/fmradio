@@ -1,3 +1,5 @@
+#include "debug.h"
+#include "uart.h"
 #include <8051.h>
 
 void main(void) {
