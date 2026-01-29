@@ -1,0 +1,59 @@
+# FM Radio Firmware Project
+
+8051-based FM radio using RDA5807 tuner and LCD1602 display.
+
+## Full Plan
+See: `~/.claude/plans/ancient-gliding-hamster.md`
+
+## Current Progress
+
+### Stage 1: UART & Debug - COMPLETE
+- [x] uart.h / uart.c (copied from stcboard)
+- [x] debug.h / debug.c (hex and decimal print helpers)
+- [x] test_uart.c - verified working
+- [x] Flashed and tested on hardware - working!
+
+### Stage 2: LCD Display - UP NEXT
+- [ ] lcd.h
+- [ ] lcd.c (HD44780 4-bit mode driver)
+- [ ] test_lcd.c
+
+### Stage 3: I2C & RDA5807
+- [x] i2c.h / i2c.c (copied from stcboard, pins changed to P2.6/P2.7)
+- [ ] rda5807.h / rda5807.c
+- [ ] test_radio.c
+
+### Stage 4-5: Seek & Volume
+- [ ] Add seek functions to rda5807
+- [ ] Add volume functions to rda5807
+
+### Stage 6: Buttons & Main App
+- [ ] buttons.h / buttons.c
+- [ ] main.c
+
+## Hardware Notes
+
+**FTDI Connection (for flashing/debug):**
+- FTDI TX → S1 top pin (P3.0/RXD)
+- FTDI RX → S2 top pin (P3.1/TXD)
+- FTDI GND → S1/S2 bottom pin or power jack negative
+
+**LCD Pinout (verified):**
+- RS=P1.0, RW=P1.1, E=P1.2
+- D4-D7 = P0.4-P0.7
+
+**Buttons:**
+- S3 (P3.6) → Seek Up
+- S5 (P3.7) → Seek Down
+- S1/S2 conflict with UART - add last
+
+## Build Commands
+
+```bash
+# Compile (SDCC requires separate steps)
+sdcc -mmcs51 -c file.c      # compile to .rel
+sdcc -mmcs51 *.rel -o out.ihx   # link
+
+# Flash
+stcgal -p /dev/tty.usbserial-* program.ihx
+```
