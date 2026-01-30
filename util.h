@@ -1,8 +1,8 @@
-#ifdef DEBUG_H
-#define DEBUG_H
+#ifndef UTIL_H
+#define UTIL_H
 
 void short_delay(void);
 void long_delay(void);
 
-#endif // DEBUG_H
+#endif // UTIL_H
 
