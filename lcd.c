@@ -62,7 +62,7 @@ void lcd_init(void) {
   long_delay(); 
   lcd_command(0x06); // entry mode: increment cursor
   lcd_command(0x0C); // display on
-};
+}
 
 void lcd_print(char* message) {
   while(*message) {

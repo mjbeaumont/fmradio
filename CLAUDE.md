@@ -13,12 +13,14 @@ See: `~/.claude/plans/ancient-gliding-hamster.md`
 - [x] test_uart.c - verified working
 - [x] Flashed and tested on hardware - working!
 
-### Stage 2: LCD Display - UP NEXT
-- [ ] lcd.h
-- [ ] lcd.c (HD44780 4-bit mode driver)
-- [ ] test_lcd.c
+### Stage 2: LCD Display - COMPLETE
+- [x] lcd.h
+- [x] lcd.c (HD44780 4-bit mode driver)
+- [x] util.c / util.h (delay helpers)
+- [x] test_lcd.c - verified working on hardware
+- [x] Fixed contrast issue (replaced 10K resistors with 1K for R13)
 
-### Stage 3: I2C & RDA5807
+### Stage 3: I2C & RDA5807 - UP NEXT
 - [x] i2c.h / i2c.c (copied from stcboard, pins changed to P2.6/P2.7)
 - [ ] rda5807.h / rda5807.c
 - [ ] test_radio.c
