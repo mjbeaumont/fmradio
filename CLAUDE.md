@@ -29,11 +29,27 @@ See: `~/.claude/plans/ancient-gliding-hamster.md`
 ### Stage 4-5: Seek & Volume - COMPLETE
 - [x] Seek functions (rda5807_seek_up, rda5807_seek_down)
 - [x] Volume functions (rda5807_set_volume, rda5807_get_volume)
-- [ ] Get frequency function (rda5807_get_freq) - optional
+- [x] Get frequency function (rda5807_get_freq)
 
-### Stage 6: Buttons & Main App
-- [ ] buttons.h / buttons.c
-- [ ] main.c
+### Stage 6: Buttons & Main App - COMPLETE
+- [x] Button polling with debounce (S3/S5 for seek, S1/S2 for volume)
+- [x] radio.c - main application with LCD display
+- Note: S1/S2 share pins with UART, so debug output disabled when using volume buttons
+
+### Stage 7: RDS Decoding - FUTURE
+- [ ] Enable RDS in register 0x02 (bit 3 = RDS_EN)
+- [ ] Poll RDSR bit in status register to detect RDS data ready
+- [ ] Read RDS registers (0x0C-0x0F) - 4 blocks of 16 bits each
+- [ ] Decode RDS groups - Group 0A/0B contains station name (PS), Group 2A contains radio text (RT)
+- [ ] Handle error correction and block sync
+- [ ] Display station name on LCD (8 characters, built up 2 chars at a time)
+- [ ] Optional: display radio text (scrolling 64-char message)
+
+**RDS Resources:**
+- RDA5807M datasheet sections on registers 0x0C-0x0F
+- RDS protocol: each group = 4 blocks (A, B, C, D), 16 bits each
+- Block A = PI code (station ID), Block B = group type + flags, Blocks C/D = data
+- Station name (PS) comes in Group 0A/0B, 2 characters per group, 4 groups to build full 8-char name
 
 ## Hardware Notes
 
