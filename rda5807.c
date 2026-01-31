@@ -4,10 +4,10 @@
 
 #define RDA5807_REG_W 0x20
 #define RDA5807_REG_R 0x21
-#define STATUS_SEEK_COMPLETE 0x4000
+#define STATUS_SEEK_TUNE_COMPLETE 0x4000
 #define CMD_SEEK_UP 0x0300
 #define CMD_SEEK_DOWN 0x0100
-#define CMD_CLEAR_SEEK 0xFEFF 
+#define CMD_CLEAR_SEEK 0xFCFF 
 
 static unsigned int register_state[6];
 
@@ -43,6 +43,10 @@ unsigned int rda5807_read_status(void) {
   return status;
 }
 
+void rda5807_wait_tune_complete(void) {
+  while(!(rda5807_read_status() & STATUS_SEEK_TUNE_COMPLETE));
+}
+
 void rda5807_set_freq(unsigned int freq) {
   // calculate channel from frequency
   unsigned int channel = freq - 870;  
@@ -51,14 +55,20 @@ void rda5807_set_freq(unsigned int freq) {
   register_state[1] = (channel << 6) | 0x10; // shift channel into top 10 bits, set TUNE bit
 
   rda5807_send_data(RDA5807_REG_W);
+
+  rda5807_wait_tune_complete();
+
+  register_state[1] = 0;
+
+  rda5807_send_data(RDA5807_REG_W);
 }
 
 void rda5807_seek_up(void) {
-  register_state[0] = register_state[0] | CMD_SEEK_UP;
+  register_state[0] |= CMD_SEEK_UP;
 
   rda5807_send_data(RDA5807_REG_W);
 
-  while (!(rda5807_read_status() & STATUS_SEEK_COMPLETE));
+  rda5807_wait_tune_complete();
 
   register_state[0] &= CMD_CLEAR_SEEK; // clear seek bit 8
 
@@ -70,7 +80,7 @@ void rda5807_seek_down(void) {
 
   rda5807_send_data(RDA5807_REG_W);
 
-  while (!(rda5807_read_status() & STATUS_SEEK_COMPLETE));
+  rda5807_wait_tune_complete();
 
   register_state[0] &= CMD_CLEAR_SEEK; // clear seek bit 8
 
