@@ -20,14 +20,16 @@ See: `~/.claude/plans/ancient-gliding-hamster.md`
 - [x] test_lcd.c - verified working on hardware
 - [x] Fixed contrast issue (replaced 10K resistors with 1K for R13)
 
-### Stage 3: I2C & RDA5807 - UP NEXT
+### Stage 3: I2C & RDA5807 - COMPLETE
 - [x] i2c.h / i2c.c (copied from stcboard, pins changed to P2.6/P2.7)
-- [ ] rda5807.h / rda5807.c
-- [ ] test_radio.c
+- [x] rda5807.h / rda5807.c (init, set_freq, seek_up, seek_down, read_status)
+- [x] test_radio.c - verified working on hardware
+- [x] Fixed white noise issue: LNA_PORT_SEL must be set to 2 (LNAP) in reg 0x05
 
-### Stage 4-5: Seek & Volume
-- [ ] Add seek functions to rda5807
-- [ ] Add volume functions to rda5807
+### Stage 4-5: Seek & Volume - COMPLETE
+- [x] Seek functions (rda5807_seek_up, rda5807_seek_down)
+- [x] Volume functions (rda5807_set_volume, rda5807_get_volume)
+- [ ] Get frequency function (rda5807_get_freq) - optional
 
 ### Stage 6: Buttons & Main App
 - [ ] buttons.h / buttons.c
